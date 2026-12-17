@@ -1,0 +1,479 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080d">
+<title>DINU VIP MODZ IOS//ANDROID</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080609;color:white;font-family:Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+#loginScreen{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ background:
+ radial-gradient(circle at 15% 12%,#00d9ff 1px,transparent 3px),
+ radial-gradient(circle at 80% 20%,#ff1748 2px,transparent 5px),
+ radial-gradient(circle at 70% 80%,#00d9ff 2px,transparent 5px),
+ #080408;
+}
+.login-wrap{width:100%;max-width:600px;text-align:center}
+.kicker{color:#ff3156;font-size:14px;font-weight:bold;letter-spacing:4px}
+.logo{margin:12px 0 4px;font-size:40px;font-weight:900;letter-spacing:2px;color:#ff873c;text-shadow:0 0 20px #ff1748}
+.subtitle{color:#00eaff;font-weight:bold;letter-spacing:5px;font-size:15px}
+.login-card{margin-top:25px;padding:32px 22px;border:1px solid #772039;border-radius:30px;background:linear-gradient(145deg,#1b0a14,#0d080e);box-shadow:0 0 30px #ff174822}
+.login-label{color:#ff3156;font-size:17px;font-weight:bold;margin-bottom:28px}
+#accessKey{width:100%;height:85px;border:2px solid #ff1748;border-radius:18px;background:#020202;color:white;text-align:center;font-size:19px;font-weight:bold;outline:none}
+#accessKey::placeholder{color:#aaa}
+#loginBtn{width:100%;height:78px;margin-top:25px;border:0;border-radius:17px;color:white;font-size:20px;font-weight:bold;letter-spacing:2px;background:linear-gradient(100deg,#ff1748,#ff8700);box-shadow:0 8px 25px #ff174844}
+#loginBtn:disabled{opacity:.6}
+#loginMessage{min-height:25px;margin-top:20px;color:#ff3156;font-weight:bold}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+
+#app{max-width:900px;margin:auto;min-height:100vh;padding-bottom:30px}
+.topbar{display:flex;align-items:center;gap:13px;padding:24px 18px;border-bottom:1px solid #292832;background:linear-gradient(180deg,#240d16,#09080d)}
+.avatar{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;background:#23101a;border:1px solid #a51e40;font-size:32px}
+.heading{flex:1}
+.heading h1{font-size:clamp(22px,5vw,34px);letter-spacing:3px}
+.heading h1 span{color:#ff3156}
+.status{margin-top:9px;font-size:13px;font-weight:bold;letter-spacing:3px;color:#ff1748}
+.blink{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.15}}
+.top-actions{display:flex;gap:10px}
+.icon-btn{width:55px;height:55px;border:1px solid #292832;border-radius:18px;color:#aaa;background:#111018;font-size:25px}
+.section{padding:22px;border-bottom:1px solid #25242d}
+.connect-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.action-btn{min-height:82px;border:1px solid #292832;border-radius:23px;color:white;background:#101016;font-weight:bold;letter-spacing:1px}
+.primary{background:linear-gradient(100deg,#ff1748,#df082f);border:0}
+.help{margin:18px 0;color:#858491;font-size:14px;line-height:1.6}
+.disclosure{color:#92909e;padding:10px 0;letter-spacing:2px;font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:8px;border:1px solid #292832;border-radius:25px;background:#050509;gap:5px}
+.tab{min-height:68px;border:0;border-radius:18px;background:transparent;color:#858491;font-weight:bold;letter-spacing:1px;font-size:13px}
+.tab.active{color:white;background:linear-gradient(120deg,#ff3156,#df0b35);box-shadow:0 5px 20px #ff174844}
+.content{display:none;padding:20px}
+.content.active{display:block}
+.feature{padding:22px;margin-bottom:15px;border:1px solid #292832;border-radius:25px;background:linear-gradient(145deg,#191820,#0c0b11)}
+.feature-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.feature-name{font-weight:bold;letter-spacing:1.5px;font-size:16px}
+.toggle{appearance:none;width:62px;height:33px;border-radius:30px;background:#292832;position:relative;cursor:pointer;flex-shrink:0}
+.toggle:before{content:"";position:absolute;left:3px;top:3px;width:27px;height:27px;border-radius:50%;background:#777;transition:.2s}
+.toggle:checked{background:#a31132}
+.toggle:checked:before{left:32px;background:white}
+.state{color:#858491;font-size:12px;letter-spacing:2px}
+.tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.tile{padding:20px;border:1px solid #292832;border-radius:25px;background:#111018}
+.tile-title{margin:20px 0;color:#aaa9b6;font-size:17px}
+.tag{border:1px solid #9a1c39;color:#ff3156;padding:5px 10px;border-radius:9px;font-size:11px}
+.style-box{margin-top:16px;padding:20px;border:1px solid #292832;border-radius:25px;background:#111018}
+.small-label{color:#858491;font-size:13px;letter-spacing:2px;margin-bottom:20px}
+.choice-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.choice{min-height:65px;border:1px solid #292832;border-radius:17px;color:#9998a5;background:#191820;font-weight:bold}
+.choice.selected{background:#a41431;color:white;border-color:#ff3156}
+.wide{grid-column:span 2}
+
+.modal-bg{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:#000c}
+.modal{width:100%;max-width:430px;padding:25px;border:1px solid #92213d;border-radius:25px;background:linear-gradient(145deg,#21101a,#0c0b11);box-shadow:0 0 35px #ff174833}
+.modal h2{color:#ff3156;letter-spacing:2px;margin-bottom:8px}
+.modal-desc{color:#858491;font-size:13px;margin-bottom:22px;line-height:1.5}
+.modal-label{display:block;color:#aaa9b6;font-size:13px;letter-spacing:2px;margin:18px 0 12px}
+.select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.select-grid.two{grid-template-columns:1fr 1fr}
+.select-option{min-height:52px;border:1px solid #36343f;border-radius:13px;color:#aaa9b6;background:#15141c;font-weight:bold}
+.select-option.selected{background:#a41431;border-color:#ff3156;color:white}
+.modal-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.modal-btn{height:55px;border:1px solid #383641;border-radius:14px;background:#191820;color:white;font-weight:bold}
+.modal-btn.primary{border:0;background:linear-gradient(100deg,#ff1748,#ff8700)}
+#connectButton:disabled{opacity:.35;cursor:not-allowed}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:14px 20px;background:#211019;border:1px solid #a51e40;border-radius:14px;color:white;z-index:20;white-space:nowrap}
+.footer{text-align:center;padding:25px;color:#666572;font-size:12px}
+
+@media(max-width:520px){
+ .topbar{padding:16px 12px;gap:9px}
+ .avatar{width:55px;height:55px}
+ .icon-btn{width:46px;height:46px}
+ .section{padding:16px}
+ .content{padding:15px}
+ .action-btn{font-size:12px}
+ .tab{font-size:10px;letter-spacing:0}
+ .tile{padding:14px}
+ .choice-grid{gap:6px}
+ .choice{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginScreen">
+ <div class="login-wrap">
+  <div class="kicker">DESIGNED BY DINU VIP MODZ PAPA</div>
+  <div class="logo">DINU VIP MODZ V2</div>
+  <div class="subtitle">PRO SECURITY ACCESS</div>
+
+  <div class="login-card" id="loginCard">
+   <div class="login-label">STAGE 3: ACCESS KEY 🔑 DINU VIP MODZ</div>
+   <input id="accessKey" type="text" placeholder="ENTER ACCESS KEY" autocomplete="off">
+   <button id="loginBtn">LAUNCH PRIME V2 LX</button>
+   <div id="loginMessage"></div>
+  </div>
+ </div>
+</section>
+
+<main id="app" class="hidden">
+
+ <header class="topbar">
+  <div class="avatar">⚡</div>
+  <div class="heading">
+   <h1>PRIME <span>V2 LX</span></h1>
+   <div id="status" class="status blink">● NOT CONNECTED</div>
+  </div>
+  <div class="top-actions">
+   <button class="icon-btn" id="settingsBtn">⚙</button>
+   <button class="icon-btn" id="logoutBtn">⇥</button>
+  </div>
+ </header>
+
+ <section class="section">
+  <div class="connect-row">
+   <button class="action-btn primary" id="openSettings">↓ &nbsp; CHOOSE GAME</button>
+   <button class="action-btn" id="copyConfig">▢ &nbsp; WORKING ✅⚠️</button>
+  </div>
+  <p class="help">Select your game and platform in settings. This is a visual demo panel for custom games.</p>
+  <div class="disclosure" id="selectedInfo">◇ &nbsp; NO GAME SELECTED</div>
+ </section>
+
+ <section class="section">
+  <nav class="tabs">
+   <button class="tab active" data-tab="esp">◎ ESP</button>
+   <button class="tab" data-tab="combat">⊕ COMBAT</button>
+   <button class="tab" data-tab="exploit">ϟ EXPLOIT</button>
+   <button class="tab" data-tab="skin">♧ SKIN</button>
+  </nav>
+ </section>
+
+ <section class="content active" id="esp">
+  <div class="feature">
+   <div class="feature-head">
+    <div class="feature-name">ϟ ESP LINE</div>
+    <div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div>
+   </div>
+  </div>
+
+  <div class="tile-grid">
+   <div class="tile">
+    <div class="feature-head"><span>⌖</span><span class="tag">RISK</span></div>
+    <div class="tile-title">Moco Enemy Marker</div>
+    <div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div>
+   </div>
+   <div class="tile">
+    <div>◉</div>
+    <div class="tile-title">Drone Radar</div>
+    <div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div>
+   </div>
+  </div>
+
+  <div class="style-box">
+   <div class="small-label">◉ MARKER VISUAL STYLE</div>
+   <div class="choice-grid">
+    <button class="choice selected">Moco</button>
+    <button class="choice">Clu</button>
+    <button class="choice">Shirou</button>
+    <button class="choice">Iris</button>
+    <button class="choice">Red</button>
+    <button class="choice wide">Ice Wall</button>
+    <button class="choice wide">Pet Break</button>
+   </div>
+  </div>
+
+  <div class="feature" style="margin-top:16px">
+   <div class="feature-head"><div class="feature-name">ELITE MARK</div><div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div></div>
+  </div>
+  <div class="feature">
+   <div class="feature-head"><div class="feature-name">NEW ESP MAP</div><div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div></div>
+  </div>
+ </section>
+
+ <section class="content" id="combat">
+  <div class="feature">
+   <div class="feature-head"><div class="feature-name">DRAG-HEADSHOT 95%</div><div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div></div>
+  </div>
+  <div class="feature">
+   <div class="feature-head"><div class="feature-name">CS RANK HUD</div><div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div></div>
+  </div>
+  <div class="feature">
+   <div class="feature-head"><div class="feature-name">BODY HEADSHOT</div><div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div></div>
+  </div>
+ </section>
+
+ <section class="content" id="exploit">
+  <div class="feature">
+   <div class="feature-head"><div class="feature-name">VIP BYPASS DINU</div><div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div></div>
+  </div>
+  <div class="feature">
+   <div class="feature-head"><div class="feature-name">ONLINE CS BYPASS</div><div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div></div>
+  </div>
+ </section>
+
+ <section class="content" id="skin">
+  <div class="style-box">
+   <div class="small-label">♧ SKIN PREVIEW</div>
+   <div class="choice-grid">
+    <button class="choice selected">Default</button>
+    <button class="choice">Crimson</button>
+    <button class="choice">Neon</button>
+    <button class="choice">Ice</button>
+    <button class="choice">Gold</button>
+   </div>
+  </div>
+  <div class="feature" style="margin-top:16px">
+   <div class="feature-head"><div class="feature-name">CLU BO 🗣️</div><div class="feature-head"><span class="state">OFF</span><input class="toggle" type="checkbox"></div></div>
+  </div>
+ </section>
+
+ <div class="footer">
+  DINU ONLINE MODDER · VISUAL MAIN PANNEL
+  <br>CURRENT CONNECTION ONLY
+ </div>
+</main>
+
+<div class="modal-bg hidden" id="settingsModal">
+ <div class="modal">
+  <h2>⚙ SETTINGS</h2>
+  <p class="modal-desc">Choose your game and device platform.</p>
+
+  <label class="modal-label">SELECT GAME</label>
+  <div class="select-grid">
+   <button class="select-option" data-game="FREE FIRE">FF</button>
+   <button class="select-option" data-game="FREE FIRE MAX">FF MAX</button>
+   <button class="select-option" data-game="FREE FIRE INDIA">FF INDIA</button>
+  </div>
+
+  <label class="modal-label">SELECT PLATFORM</label>
+  <div class="select-grid two">
+   <button class="select-option" data-platform="ANDROID">ANDROID</button>
+   <button class="select-option" data-platform="IOS">iOS</button>
+  </div>
+
+  <div class="modal-buttons">
+   <button class="modal-btn" id="closeSettings">CANCEL</button>
+   <button class="modal-btn primary" id="connectButton" disabled>CONNECT</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+(() => {
+ "use strict";
+
+ // LOCAL DEMO LOGIN KEY
+ const DEMO_KEY = "DRX-VIP-2027";
+ const $ = id => document.getElementById(id);
+
+ let selectedGame = "";
+ let selectedPlatform = "";
+ let toastTimer;
+
+ // LOGIN
+ function login() {
+  const key = $("accessKey").value.trim();
+
+  if (!key) {
+   $("loginMessage").style.color = "#ff3156";
+   $("loginMessage").textContent = "PLEASE ENTER ACCESS KEY!";
+   return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "VERIFYING KEY...";
+  $("loginMessage").textContent = "";
+
+  setTimeout(() => {
+   if (key === DEMO_KEY) {
+    $("loginMessage").style.color = "#24e7a1";
+    $("loginMessage").textContent = "ACCESS GRANTED ✓";
+
+    setTimeout(() => {
+     $("loginScreen").classList.add("hidden");
+     $("app").classList.remove("hidden");
+     $("loginBtn").disabled = false;
+     $("loginBtn").textContent = "LAUNCH PRIME V2 LX";
+    }, 500);
+
+   } else {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "DINU ONLINE VIP PANNEL MODZ⚠️";
+    $("loginMessage").style.color = "#ff3156";
+    $("loginMessage").textContent = "INVALID ACCESS KEY!";
+
+    $("loginCard").classList.remove("shake");
+    void $("loginCard").offsetWidth;
+    $("loginCard").classList.add("shake");
+   }
+  }, 700);
+ }
+
+ $("loginBtn").addEventListener("click", login);
+
+ $("accessKey").addEventListener("keydown", e => {
+  if (e.key === "Enter") login();
+ });
+
+ // TOAST
+ function notify(message) {
+  $("toast").textContent = message;
+  $("toast").classList.remove("hidden");
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+   $("toast").classList.add("hidden");
+  }, 2200);
+ }
+
+ // TABS
+ document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+   document.querySelectorAll(".tab").forEach(t => {
+    t.classList.toggle("active", t === tab);
+   });
+
+   document.querySelectorAll(".content").forEach(panel => {
+    panel.classList.toggle("active", panel.id === tab.dataset.tab);
+   });
+  });
+ });
+
+ // SWITCHES
+ document.querySelectorAll(".toggle").forEach(toggle => {
+  toggle.addEventListener("change", () => {
+   const state = toggle.parentElement.querySelector(".state");
+
+   if (state) {
+    state.textContent = toggle.checked ? "ON" : "OFF";
+   }
+
+   notify(toggle.checked ? "ENABLED ✅" : "DISABLED ⚠️");
+  });
+ });
+
+ // STYLE CHOICES
+ document.querySelectorAll(".choice").forEach(choice => {
+  choice.addEventListener("click", () => {
+   const group = choice.parentElement;
+
+   group.querySelectorAll(".choice").forEach(c => {
+    c.classList.toggle("selected", c === choice);
+   });
+
+   notify("PREVIEW: " + choice.textContent.trim());
+  });
+ });
+
+ // SETTINGS
+ function openSettings() {
+  $("settingsModal").classList.remove("hidden");
+ }
+
+ $("settingsBtn").addEventListener("click", openSettings);
+ $("openSettings").addEventListener("click", openSettings);
+
+ $("closeSettings").addEventListener("click", () => {
+  $("settingsModal").classList.add("hidden");
+ });
+
+ // GAME SELECT
+ document.querySelectorAll("[data-game]").forEach(button => {
+  button.addEventListener("click", () => {
+   selectedGame = button.dataset.game;
+
+   document.querySelectorAll("[data-game]").forEach(b => {
+    b.classList.toggle("selected", b === button);
+   });
+
+   updateConnectButton();
+  });
+ });
+
+ // PLATFORM SELECT
+ document.querySelectorAll("[data-platform]").forEach(button => {
+  button.addEventListener("click", () => {
+   selectedPlatform = button.dataset.platform;
+
+   document.querySelectorAll("[data-platform]").forEach(b => {
+    b.classList.toggle("selected", b === button);
+   });
+
+   updateConnectButton();
+  });
+ });
+
+ function updateConnectButton() {
+  $("connectButton").disabled = !(selectedGame && selectedPlatform);
+ }
+
+ // DEMO CONNECT
+ $("connectButton").addEventListener("click", () => {
+  if (!selectedGame || !selectedPlatform) return;
+
+  $("status").textContent = "● CONNECTED";
+  $("status").classList.remove("blink");
+  $("status").style.color = "#20e7a0";
+
+  $("selectedInfo").textContent =
+   "◇ " + selectedGame + " · " + selectedPlatform + " · ✅ CONNECTED";
+
+  $("connectButton").textContent = "CONNECTED ✓";
+  $("settingsModal").classList.add("hidden");
+
+  notify("CONNECTED SUCCESSFULLY");
+ });
+
+ // COPY
+ $("copyConfig").addEventListener("click", async () => {
+  try {
+   await navigator.clipboard.writeText("DINU VIP MODZ");
+   notify("CONFIG COPIED");
+  } catch (e) {
+   notify("DINU VIP MODZ");
+  }
+ });
+
+ // LOGOUT
+ $("logoutBtn").addEventListener("click", () => {
+  selectedGame = "";
+  selectedPlatform = "";
+
+  $("status").textContent = "● NOT CONNECTED";
+  $("status").classList.add("blink");
+  $("status").style.color = "#ff1748";
+
+  $("selectedInfo").textContent = "◇ NO GAME SELECTED";
+
+  $("connectButton").textContent = "CONNECT";
+  $("connectButton").disabled = true;
+
+  document.querySelectorAll(".select-option").forEach(b => {
+   b.classList.remove("selected");
+  });
+
+  $("settingsModal").classList.add("hidden");
+  $("app").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+
+  $("accessKey").value = "";
+  $("loginMessage").textContent = "";
+ });
+
+})();
+</script>
+
+</body>
+</html>
